@@ -1,83 +1,40 @@
-// Runs when page loads
-window.onload = function () {
 
-  // When "Blend Now" button is clicked → run blend function
-  document.getElementById("blend-btn").onclick = blend;
 
-  // When "Apply Style" button is clicked → run applyStyle function
-  document.getElementById("apply-style").onclick = applyStyle;
-};
-
-// Function to split surname and display letters
-function blend() {
-
-  // Get surname input
+document.getElementById("blend-btn").addEventListener("click", () => {
   const surname = document.getElementById("surname").value;
-
-  // Get output div
-  const output = document.getElementById("output");
-
-  // Get selected font
   const font = document.getElementById("font").value;
+  const color = document.getElementById("color").value;
+  const size = document.getElementById("fontsize").value || 16;
 
-  // Clear previous output (important for multiple clicks)
-  output.innerHTML = "";
+  const output = document.getElementById("output");
+  output.innerHTML = ""; // clear previous
 
-  // Convert surname into array of letters
-  let letters = surname.split("");
+  const pos = document.querySelector("input[name='pos']:checked").value;
 
-  // If reverse is selected → reverse letters
-  if (document.getElementById("reverse").checked) {
-    letters.reverse();
-  }
 
-  // Loop through each letter
-  letters.forEach((letter, i) => {
-
-    // Create a span for each letter
+// Looping  through each character in the surname
+  [...surname].forEach((char, i) => {
     const span = document.createElement("span");
-    span.textContent = letter;
-
-    // Style each letter
-    span.style.position = "absolute";
+    span.textContent = char;
+      // Applying  style based on the users selections
     span.style.fontFamily = font;
-
-    // If random positioning is selected
-    if (document.getElementById("random").checked) {
-
-      // Random X and Y positions
-      span.style.left = Math.random() * 300 + "px";
-      span.style.top = Math.random() * 100 + "px";
-
-    } else {
-      // Sequential OR Reverse positioning
-      let pos = (i + 1) * 15;
-
-      // Place letters diagonally (15px apart)
-      span.style.left = pos + "px";
-      span.style.top = pos + "px";
+    span.style.color = color;
+    span.style.fontSize = size + "px";
+    span.style.position = "absolute";
+     
+    // Positioning logic
+    if (pos === "seq") {
+      span.style.left = (15 * (i + 1)) + "px";
+      span.style.top = (15 * (i + 1)) + "px";
+    } else if (pos === "rev") {
+      span.style.left = (15 * (surname.length - i)) + "px";
+      span.style.top = (15 * (surname.length - i)) + "px";
+    } else if (pos === "rand") {
+      span.style.left = Math.floor(Math.random() * 300) + "px";
+      span.style.top = Math.floor(Math.random() * 100) + "px";
     }
 
-    // Add letter to output area
     output.appendChild(span);
   });
-}
+});
 
-// Function to apply color and font size
-function applyStyle() {
-
-  // Get selected color
-  const color = document.getElementById("color").value;
-
-  // Get font size
-  const size = document.getElementById("font-size").value;
-
-  // Select all letters inside output
-  const letters = document.querySelectorAll("#output span");
-
-  // Loop through letters and apply styles
-  letters.forEach(l => {
-    l.style.color = color;
-    l.style.fontSize = size + "px";
-  });
-}
