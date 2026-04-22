@@ -7,7 +7,7 @@ document.getElementById("blend-btn").addEventListener("click", () => {
   const size = document.getElementById("fontsize").value || 16;
 
   const output = document.getElementById("output");
-  output.innerHTML = ""; // clear previous
+  output.innerHTML = "";
 
   const pos = document.querySelector("input[name='pos']:checked").value;
 
